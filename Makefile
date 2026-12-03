@@ -1,5 +1,5 @@
 NAME       := ladlib
-VERSION    := 1.0.0
+VERSION    := 1.1.0
 SOVERSION  := 1
 
 PREFIX     ?= /usr/local
