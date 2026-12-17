@@ -1,6 +1,14 @@
 #ifndef LADLIB_ARRAY_H
 #define LADLIB_ARRAY_H
 
+// ---------------------------------------------------------------------------------
+// Functions returning a pointer give NULL on failure; the old array stays valid.
+// Assign to a temporary first, never straight over your array.
+// Pointers from array_at go stale after reserve, shrink, grow, insert or append.
+// After insert or remove, they may point to a different element.
+// In array_pop, out may be NULL, but must not point inside the array.
+// ---------------------------------------------------------------------------------
+
 #include <stdbool.h>
 #include <stddef.h>
 
@@ -8,31 +16,28 @@
 extern "C" {
 #endif
 
-/*
- * Usage: int *nums = array_new(sizeof(int), 0);
- *        array_append((void **) &nums, &x);
- *        array_destroy((void **) &nums);
- *
- * append, insert and reserve can move the array, so pass &handle
- * and re-read any item pointers after calling them.
- */
+void array_set_logging(bool enabled); // false silences array messages
 
-void  *array_new(size_t item_size, size_t capacity);      /* capacity 0 = default (8), NULL on failure */
-void  *array_reserve(void **array_ptr, size_t capacity);  /* never shrinks, NULL on failure */
-
-bool   array_append(void **array_ptr, const void *item);
-bool   array_insert(void **array_ptr, const void *item, size_t index);
-bool   array_remove(void **array_ptr, size_t index);
-bool   array_pop(void **array_ptr, void *out_dest);
-
-void   array_clear(void *array);                          /* len = 0, keeps memory */
-void   array_destroy(void **array_ptr);                   /* frees and sets handle to NULL */
+void *array_new(const size_t item_size, const size_t cap); // capacity should be >= 1
+void array_destroy(void **parray); // free and set the variable to NULL
 
 size_t array_len(const void *array);
-size_t array_capacity(const void *array);
+size_t array_cap(const void *array);
+void *array_at(void *array, const size_t index); // NULL if out of bounds
+
+void *array_reserve(void **parray, const size_t rcap); //   reserve whatever size you want to but the array have to know the item/type size
+void *array_shrinktf(void **parray); // like the name says it, it shrink the array gang
+void *array_grow(void **parray); // this one should have been hidden but i guess it's okay to be know and it's a 1.5x growth
+
+void *array_insert(void **parray, const void *item, const size_t index); // insert an item at an index
+void *array_append(void **parray, const void *item); // append an item
+void *array_remove(void **parray, const size_t index); // removes an item at an index
+void *array_pop(void **parray, void *out); // yeah yeahh oh oh
+void *array_set(void **parray, const void *item, const size_t index); // set an item and index to 
+void *array_clear(void **parray); // do you want me to explain ?
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif /* LADLIB_ARRAY_H */
+#endif /*   LADLIB_ARRAY_H   */
