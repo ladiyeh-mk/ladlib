@@ -12,7 +12,11 @@ typedef struct ArrayHeader
     size_t m_item_size;
 } ArrayHeader;
 
-#define ARRAYHEADER_SIZE (sizeof(ArrayHeader))
+#define ARRAYHEADER_SIZE \
+    ((sizeof(ArrayHeader) + _Alignof(max_align_t) - 1) \
+    & ~((size_t)_Alignof(max_align_t) - 1))
+
+// #define ARRAYHEADER_SIZE (sizeof(ArrayHeader))
 #define ARRAY_DEFAULT_CAP 4
 #define ARRAY_MAX(a, b) (((a) > (b)) ? (a) : (b))
 #define ARRAY_MIN(a, b) (((a) < (b)) ? (a) : (b))
