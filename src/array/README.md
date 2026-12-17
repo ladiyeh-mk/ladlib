@@ -1,3 +1,3 @@
-# ladlib / array & lo_array
+## Array
+A simple generic dynamic array in c
 
-- **yeah nothing here**
