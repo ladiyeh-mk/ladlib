@@ -8,9 +8,9 @@ int main(void)
     if (!nums) { printf("Failed to allocate.\n"); return 1; }
 
     for (size_t i = 0; i < cap; i++) {
-        if (!array_append(&nums, &i)) {
+        if (!array_append((void **) &nums, &i)) {
             
-            array_destroy(&nums);
+            array_destroy((void **) &nums);
             return 1;
         }
     }
