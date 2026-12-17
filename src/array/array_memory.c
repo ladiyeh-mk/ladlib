@@ -40,7 +40,7 @@ void *array_shrinktf(void **parray) // shrinktf for shrink to fit
     ArrayHeader *header = get_header(array);
 
     if (header->m_len == header->m_capacity) {
-        array_error_msg("What an interresting fellas are ya ? requesting a length == to the current cap ? may god bless ya!");
+        array_warning_msg("What an interresting fellas are ya ? requesting a length == to the current cap ? may god bless ya!");
         return *parray;
     }
 
