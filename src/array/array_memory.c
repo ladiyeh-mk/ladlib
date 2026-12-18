@@ -1,6 +1,5 @@
 #include "array_internals.h"
 
-#include <ladlib/array.h>
 #include <stdlib.h>
 #include <stdint.h>
 
