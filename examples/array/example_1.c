@@ -16,5 +16,6 @@ int main(void)
     }
 
     for (size_t i = 0; i < cap; i++) { printf("nums[%zu]: %d\n", i, nums[i]); }
+    array_destroy((void **) &nums);
     return 0;
-}
+} // -fsanitize=address,undefined -g
