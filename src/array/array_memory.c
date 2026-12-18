@@ -1,5 +1,6 @@
 #include "array_internals.h"
 
+#include <ladlib/array.h>
 #include <stdlib.h>
 #include <stdint.h>
 
@@ -36,8 +37,8 @@ void *array_shrinktf(void **parray) // shrinktf for shrink to fit
 {
     if (!parray || !*parray) { array_error_msg("No parray has been given"); return NULL; }
 
-    void *array         = *parray;
-    ArrayHeader *header = get_header(array);
+    ArrayHeader *header = get_header(*parray);
+    const size_t len    = header->m_len;
 
     if (header->m_len == header->m_capacity) {
         array_warning_msg("What an interresting fellas are ya ? requesting a length == to the current cap ? may god bless ya!");
@@ -46,8 +47,6 @@ void *array_shrinktf(void **parray) // shrinktf for shrink to fit
 
     void *raw = realloc(header, ARRAYHEADER_SIZE + header->m_len * header->m_item_size);
     if (!raw) { array_error_msg("Could not reallocate!"); return NULL; }
-
-    size_t len = header->m_len;
 
     header = (ArrayHeader *) raw;
     header->m_capacity = len;
